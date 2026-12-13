@@ -81,34 +81,5 @@ document.addEventListener('click',function(e){
 });
 </script>
 
-<script>
-(function(){
-  var sec=document.getElementById('proof'); if(!sec) return;
-  var tabs=[].slice.call(sec.querySelectorAll('.pf-dots [role=tab]'));
-  var packs=[].slice.call(sec.querySelectorAll('.pf-pack'));
-  if(tabs.length<2||!packs.length) return;
-  var i=0, paused=false, timer=null;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function current(){for(var k=0;k<packs.length;k++){if(!packs[k].hasAttribute('hidden'))return packs[k];}return null;}
-  function show(n){
-    if(paused) return;
-    i=(n+tabs.length)%tabs.length;
-    var cur=current();
-    if(cur) cur.classList.add('is-fading');
-    setTimeout(function(){
-      if(cur) cur.classList.remove('is-fading');
-      tabs[i].click();
-      var nxt=packs[i];
-      if(nxt){ nxt.style.opacity='0'; requestAnimationFrame(function(){ nxt.style.opacity='1'; }); }
-    }, reduce?0:260);
-  }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-  function start(){ stop(); if(reduce||paused) return; timer=setInterval(function(){ show(i+1); },5000); }
-  tabs.forEach(function(t,k){ t.addEventListener('click',function(){ i=k; start(); }); });
-  ['mouseenter','touchstart'].forEach(function(ev){ sec.addEventListener(ev,function(){ paused=true; stop(); },{passive:true}); });
-  ['mouseleave','touchend','touchcancel'].forEach(function(ev){ sec.addEventListener(ev,function(){ paused=false; start(); },{passive:true}); });
-  document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
-  start();
-})();
-</script>
+<script src="./portfolio-motion-20261213.js"></script>
 </body></html>
